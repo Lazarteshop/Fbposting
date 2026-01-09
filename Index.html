@@ -1,92 +1,59 @@
+
 <!DOCTYPE html>
 <html lang="tl">
 <head>
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width">
   <title>Watch and Earn</title>
 
-  <!-- FACEBOOK OPEN GRAPH (IMPORTANT) -->
-  <meta property="og:title" content="Turn Your Screen Time into Earning Time!" />
-  <meta property="og:description" content="Yung totoo, ilang oras ka na naka-babad sa phone today? 📱 Sayang ang scroll kung walang balik—gawin nating extra income!" />
-  <meta property="og:image" content="YOUR_PUBLIC_IMAGE_URL_HERE" />
-  <meta property="og:url" content="" />
+<!-- FACEBOOK OPEN GRAPH -->
+  <meta property="og:title" content="Watch Videos and Earn 💸" />
+  <meta property="og:description" content="Turn your screen time into earning time. Comment HOW or message me to learn more!" />
+  <meta property="og:image" content="https://YOUR_PUBLIC_IMAGE_URL.jpg" />
+  <meta property="og:url" content="https://fbpostingph.netlify.app/" />
   <meta property="og:type" content="website" />
 
   <meta name="twitter:card" content="summary_large_image">
 
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f2f2f2;
-      padding: 20px;
-    }
+    body { font-family: Arial; background:#f2f2f2; padding:20px; }
     .box {
-      max-width: 600px;
-      margin: auto;
-      background: #ffffff;
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      max-width:600px; margin:auto; background:#fff;
+      padding:20px; border-radius:12px;
+      box-shadow:0 5px 15px rgba(0,0,0,.1);
     }
-img {
-      width: 100%;
-      border-radius: 10px;
-      margin-bottom: 10px;
-    }
-    label {
-      font-size: 14px;
-      font-weight: bold;
-    }
-input[type="file"] {
-      margin: 10px 0;
-      width: 100%;
-    }
+img { width:100%; border-radius:10px; }
     textarea {
-      width: 100%;
-      height: 260px;
-      padding: 10px;
-      font-size: 14px;
-      margin-top: 10px;
+      width:100%; height:260px; margin-top:10px;
+      padding:10px; font-size:14px;
     }
-button, a.btn {
-      display: block;
-      width: 100%;
-      padding: 14px;
-      margin-top: 12px;
-      font-size: 16px;
-      text-align: center;
-      background: #1877f2;
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      text-decoration: none;
+    button, a.btn {
+      width:100%; padding:14px; margin-top:10px;
+      font-size:16px; border:none; border-radius:6px;
+      color:#fff; cursor:pointer; text-decoration:none;
+      display:block; text-align:center;
     }
-a.messenger {
-      background: #00b2ff;
-    }
-    .note {
-      font-size: 12px;
-      color: #555;
-      margin-top: 8px;
-    }
+    .copy { background:#28a745; }
+    .share { background:#1877f2; }
+    .messenger { background:#00b2ff; }
+    .note { font-size:12px; color:#555; margin-top:6px; }
   </style>
 </head>
 
 <body>
+
 <div class="box">
 
-  <!-- IMAGE PREVIEW -->
-  <img id="previewImage" src="YOUR_PUBLIC_IMAGE_URL_HERE" alt="Watch and Earn">
+  <img id="previewImage" src="https://YOUR_PUBLIC_IMAGE_URL.jpg">
 
-  <!-- IMAGE UPLOAD -->
-  <label>Upload Image (Preview only)</label>
+  <label><strong>Upload Image (Preview only)</strong></label>
   <input type="file" accept="image/*" onchange="previewUpload(event)">
   <div class="note">
-    *Note: Para lumabas sa FB preview, kailangan public image URL (imgbb, github, cloudinary).
+    ⚠️ Para lumabas sa FB preview, palitan ang og:image ng PUBLIC IMAGE URL.
   </div>
-<!-- CAPTION -->
-  <label>Caption (Editable)</label>
-  <textarea>
+
+<label><strong>Caption (Auto-select)</strong></label>
+  <textarea id="caption">
 Yung totoo, ilang oras ka na naka-babad sa phone today? 📱
 
 Sayang naman ang pag-scroll kung walang bumabalik, ’di ba? Bakit hindi natin gawing extra income ’yan! 💸 
@@ -99,30 +66,42 @@ Comment “HOW” or send me a DM para ma-guide kita! 🚀
 
 #WatchAndEarn #ExtraIncomePH #SideHustle #PassiveIncome #GcashEarning
   </textarea>
-<!-- SHARE BUTTON -->
-  <button onclick="shareFB()">Share sa Facebook</button>
 
-  <!-- MESSENGER BUTTON -->
+<button class="copy" onclick="copyCaption()">📋 COPY CAPTION</button>
+  <button class="share" onclick="shareFB()">📤 SHARE LINK SA FACEBOOK</button>
+
   <a class="btn messenger" href="https://m.me/YOUR_FACEBOOK_USERNAME" target="_blank">
-    Message Me on Messenger
+    💬 MESSAGE ME SA MESSENGER
   </a>
 
 </div>
+
 <script>
-  function shareFB() {
-    const url = encodeURIComponent(window.location.href);
-    window.open(
-      "https://www.facebook.com/sharer/sharer.php?u=" + url,
-      "_blank"
-    );
-  }
+function shareFB() {
+  const url = encodeURIComponent(window.location.href);
+  window.open("https://www.facebook.com/sharer/sharer.php?u=" + url, "_blank");
+}
+function copyCaption() {
+  const text = document.getElementById("caption");
+  text.select();
+  text.setSelectionRange(0, 99999);
+  navigator.clipboard.writeText(text.value);
+  alert("Caption copied! I-paste mo na sa Facebook.");
+}
+
 function previewUpload(event) {
-    const reader = new FileReader();
-    reader.onload = function() {
-      document.getElementById("previewImage").src = reader.result;
-    };
-    reader.readAsDataURL(event.target.files[0]);
-  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    document.getElementById("previewImage").src = reader.result;
+  };
+  reader.readAsDataURL(event.target.files[0]);
+}
+// AUTO-SELECT caption pag open
+window.onload = () => {
+  const text = document.getElementById("caption");
+  text.focus();
+  text.select();
+};
 </script>
 
 </body>
